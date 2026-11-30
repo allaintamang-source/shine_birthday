@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8c8d8">
+<title>For Shine | A Little Birthday Surprise</title>
+<style>
+:root{--pink:#d85f8b;--deep:#9f426b;--rose:#f7d5e1;--cream:#fff9fb;--ink:#684454}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(160deg,#fff5f8 0%,#ffe2ec 48%,#f8d9ee 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+#petals,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#petals{z-index:0}#fireworks{z-index:8;display:none}
+.page{position:relative;z-index:1;width:min(100% - 28px,900px);margin:auto;padding:26px 0 55px}
+.hero{text-align:center;padding:52px 16px 30px;position:relative}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#b56a87}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:15px 0 12px;color:#bd527c;font-weight:normal;text-shadow:0 3px 0 #fff}
+.subtitle{font-size:clamp(16px,3.8vw,20px);line-height:1.7;max-width:600px;margin:0 auto;color:#805568}
+.flower{font-size:28px;display:inline-block;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.card{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:clamp(20px,5vw,34px);margin:18px 0;box-shadow:0 14px 40px rgba(160,76,111,.10);backdrop-filter:blur(8px)}
+.section-title{text-align:center;color:#bd527c;font-size:clamp(25px,5vw,34px);font-weight:normal;margin:0 0 10px}
+.section-note{text-align:center;font:13px/1.7 Arial,sans-serif;color:#986f80;margin:0 auto 22px;max-width:570px}
+.btn{border:0;border-radius:999px;padding:13px 21px;background:linear-gradient(135deg,#e98caf,#cf5f8b);color:white;box-shadow:0 7px 17px rgba(198,83,130,.2);transition:transform .2s,filter .2s;font:600 14px Arial,sans-serif}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.btn.secondary{background:#fff;color:#b34e78;border:1px solid #f0bfd0;box-shadow:none}
+.center{text-align:center}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:22px auto}
+.timebox{background:#fff1f6;border:1px solid #f7d5e1;border-radius:17px;padding:14px 5px}
+.timebox strong{display:block;color:#bd527c;font:700 clamp(24px,6vw,36px) Arial,sans-serif}
+.timebox span{font:11px Arial,sans-serif;color:#956b7d;text-transform:uppercase;letter-spacing:.08em}
+.date-row{display:flex;gap:9px;justify-content:center;align-items:center;flex-wrap:wrap;font:13px Arial,sans-serif;color:#916b7c}
+input[type=date]{border:1px solid #efbfd0;border-radius:10px;padding:9px;background:#fff;color:#81556a}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo{aspect-ratio:1/1;border-radius:17px;background:linear-gradient(145deg,#ffe7ef,#f4c9dc);border:1px dashed #d98eaa;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:#a65e7c;text-align:center;font:12px/1.5 Arial,sans-serif;padding:8px}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo span{position:relative;z-index:1;text-shadow:0 1px #fff}
+.upload-row{text-align:center;margin-top:17px}
+input[type=file]{max-width:100%;font:12px Arial,sans-serif;color:#946c7e}
+.letter-wrap{text-align:center}
+.envelope{font-size:65px;display:block;margin:8px auto 12px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.letter{display:none;text-align:left;max-width:650px;margin:22px auto 0;padding:24px;border-radius:18px;background:#fff7fa;border:1px solid #f5d4e0;font-size:16px;line-height:1.9;white-space:pre-line}
+.letter.show{display:block;animation:open .65s ease}
+@keyframes open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.music-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.music-status{font:12px Arial,sans-serif;color:#986f80}
+.footer{text-align:center;padding:25px 10px 5px;color:#a16d83;font:12px/1.8 Arial,sans-serif}
+.tiny-heart{color:#d85f8b}
+
+/* Opening birthday screen */
+#welcome{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#fff1f6,#f8c9dc 55%,#f4d9f0);overflow:auto}
+.welcome-card{width:min(100%,760px);max-height:96vh;overflow:auto;background:rgba(255,255,255,.88);border:1px solid white;border-radius:28px;padding:clamp(20px,5vw,38px);text-align:center;box-shadow:0 18px 55px rgba(150,65,103,.18)}
+.welcome-title{font-size:clamp(30px,7vw,48px);font-weight:normal;color:#bd527c;margin:4px 0 8px}
+.welcome-sub{font:14px/1.7 Arial,sans-serif;color:#8f6376;margin:0 auto 18px;max-width:520px}
+.welcome-layout{display:grid;grid-template-columns:1fr;gap:12px;align-items:center;margin:18px auto}
+.cake-area{padding:12px 8px 4px}
+.cake{position:relative;width:210px;height:155px;margin:12px auto 8px}
+.cake-top{position:absolute;left:25px;top:54px;width:160px;height:38px;border-radius:50%;background:#ffe9f0;border:3px solid #e9a8c1;z-index:3}
+.cake-body{position:absolute;left:25px;top:72px;width:160px;height:65px;border-radius:12px 12px 22px 22px;background:linear-gradient(90deg,#e98caf,#f5b8ce,#e98caf);border-bottom:8px solid #d979a0;z-index:2}
+.cake-icing{position:absolute;left:25px;top:68px;width:160px;height:28px;border-radius:0 0 18px 18px;background:#fff4f7;z-index:4}
+.cake-icing:before,.cake-icing:after{content:"";position:absolute;top:12px;width:13px;height:23px;background:#fff4f7;border-radius:0 0 10px 10px}
+.cake-icing:before{left:25px}.cake-icing:after{right:28px}
+.cake-plate{position:absolute;left:7px;top:132px;width:196px;height:13px;border-radius:50%;background:#fff;border:2px solid #efc2d3;z-index:1}
+.candle{position:absolute;top:22px;width:9px;height:42px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff 0 5px,#e98caf 5px 10px);z-index:5}
+.candle.one{left:78px}.candle.two{left:101px;top:13px;height:51px}.candle.three{left:124px}
+.flame{position:absolute;top:-15px;left:0;width:10px;height:16px;border-radius:50% 50% 50% 0;background:radial-gradient(circle at 50% 65%,#fff6a8 0 20%,#ffad45 45%,#f47b55 75%);transform:rotate(-45deg);transform-origin:bottom center;animation:flicker .55s infinite alternate}
+.flame.out{display:none}
+@keyframes flicker{from{transform:rotate(-48deg) scale(.9)}to{transform:rotate(-39deg) scale(1.08)}}
+.cake-sprinkles{position:absolute;z-index:5;top:78px;left:49px;color:#d76d98;letter-spacing:13px;font-size:13px}
+.welcome-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#continueBtn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+@media(max-width:560px){.welcome-layout{grid-template-columns:1fr;gap:12px}.welcome-card{padding:20px 16px}.cake{transform:scale(.9);margin-top:0;margin-bottom:-5px}.welcome-sub{font-size:13px}}
+
+@media(max-width:560px){.page{width:min(100% - 20px,900px);padding-top:10px}.hero{padding-top:42px}.gallery{grid-template-columns:repeat(2,1fr)}.card{border-radius:21px;margin:13px 0}.countdown{gap:6px}.timebox{padding:12px 2px}.timebox span{font-size:9px}.letter{padding:18px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="welcome">
+  <div class="welcome-card">
+    <div class="eyebrow">a birthday surprise for</div>
+    <h2 class="welcome-title">Shine Caliguiran 🌸</h2>
+    <p class="welcome-sub">Before you come in, make a wish and blow out the candles. There's a little surprise waiting for you. 💗</p>
+    <div class="welcome-layout">
+      <div class="cake-area">
+        <div class="cake" aria-label="Birthday cake with three lit candles">
+          <div class="candle one"><span class="flame"></span></div>
+          <div class="candle two"><span class="flame"></span></div>
+          <div class="candle three"><span class="flame"></span></div>
+          <div class="cake-top"></div><div class="cake-body"></div><div class="cake-icing"></div>
+          <div class="cake-sprinkles">✦ ✦ ✦</div><div class="cake-plate"></div>
+        </div>
+        <div class="welcome-actions">
+          <button class="btn" id="blowBtn">🌬️ Blow the candles</button>
+          <button class="btn secondary" id="continueBtn" disabled>Continue 💗</button>
+        </div>
+        <p id="blowHint" class="music-status">Tap “Blow the candles” first!</p>
+      </div>
+
+    </div>
+    <div class="eyebrow">made with warm wishes and a little pink magic ♡</div>
+  </div>
+</div>
+
+<canvas id="petals"></canvas><canvas id="fireworks"></canvas>
+<main class="page">
+  <header class="hero">
+    <div class="eyebrow">a little surprise made just for you</div>
+    <div class="flower">🌸　♡　🌷</div>
+    <h1>Happy Birthday,<br>Shine!</h1>
+    <p class="subtitle">May your day be as lovely as the kindness you bring into the world. Wishing you a year filled with beautiful moments, gentle days, and reasons to smile. 💗</p>
+    <div style="margin-top:23px"><button class="btn" id="celebrateBtn">A little birthday magic ✨</button></div>
+  </header>
+
+  <section class="card">
+    <h2 class="section-title">Your special day 🎂</h2>
+    <p class="section-note">A little countdown until your birthday. Set the date below to make it count down to the right day.</p>
+    <div class="countdown" aria-live="polite">
+      <div class="timebox"><strong id="days">--</strong><span>Days</span></div>
+      <div class="timebox"><strong id="hours">--</strong><span>Hours</span></div>
+      <div class="timebox"><strong id="minutes">--</strong><span>Minutes</span></div>
+      <div class="timebox"><strong id="seconds">--</strong><span>Seconds</span></div>
+    </div>
+    <div class="date-row"><label for="birthdayDate">Birthday date:</label><input id="birthdayDate" type="date"><span id="dateHint">Choose her birthday date</span></div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">My favorite picture of you 📸</h2>
+    <p class="section-note">A few pictures that always make me smile. Add your favorite photos here before publishing the website.</p>
+    <div class="gallery" id="gallery">
+      <div class="photo"><span>🌷<br>My favorite picture of you</span></div>
+      <div class="photo"><span>💗<br>A picture I love</span></div>
+      <div class="photo"><span>✨<br>You look beautiful</span></div>
+    </div>
+    <div class="upload-row"><input id="photoInput" type="file" accept="image/*" multiple aria-label="Choose photos for the gallery"></div>
+  </section>
+
+  <section class="card letter-wrap">
+    <h2 class="section-title">A letter for you 💌</h2>
+    <p class="section-note">There's a little message waiting inside. Open it whenever you're ready.</p>
+    <span class="envelope">💌</span>
+    <button class="btn" id="letterBtn" aria-expanded="false">Open your letter</button>
+    <article class="letter" id="letter">
+Happy Birthday! ❤️🎂
+
+It's been so many years since we went our separate ways, and a lot of things have changed since then. We may no longer be part of each other's lives like we used to, but I still remember this special day because it belongs to someone who once meant so much to me.
+
+I just want you to know that despite everything that happened between us, I never wished anything bad for you. Instead, I sincerely hope that life is treating you well and that you're finally finding the happiness, peace, and success you deserve.
+
+Thank you for being part of my story. I'll always be grateful for the memories, the lessons, and the moments we once shared.
+
+I don't know what life has planned for you, but I hope it brings you nothing but beautiful things. Keep smiling, keep growing, and always take care of yourself.
+
+Have the loveliest birthday, Shine. You deserve to be happy. No matter how much time has passed, I genuinely wish you all the best. ❤️
+
+— Someone who wishes you the best
+    </article>
+  </section>
+
+  <section class="card center">
+    <h2 class="section-title">A little music for your day 🎶</h2>
+    <p class="section-note">A gentle original melody made with your browser. Tap play to start — phones require a tap before music can begin.</p>
+    <div class="music-row">
+      <button class="btn" id="musicBtn">▶ Play soft music</button>
+      <span class="music-status" id="musicStatus">Music is off</span>
+    </div>
+  </section>
+
+  <footer class="footer">Made with a little kindness and lots of pink hearts <span class="tiny-heart">♥</span><br>Have a beautiful birthday, Shine. 🌸</footer>
+</main>
+
+<script>
+
+/* Opening cake: tap to blow out the candles, then continue. */
+const welcome=document.getElementById('welcome');
+const blowBtn=document.getElementById('blowBtn');
+const continueBtn=document.getElementById('continueBtn');
+const blowHint=document.getElementById('blowHint');
+let candlesBlown=false;
+blowBtn.addEventListener('click',()=>{
+  if(candlesBlown)return;
+  candlesBlown=true;
+  document.querySelectorAll('.flame').forEach(flame=>flame.classList.add('out'));
+  blowBtn.textContent='✨ Wish made!';
+  continueBtn.disabled=false;
+  blowHint.textContent='Your wish is in the stars. You can continue now! 💗';
+});
+continueBtn.addEventListener('click',()=>{
+  if(!candlesBlown)return;
+  welcome.style.transition='opacity .65s ease';
+  welcome.style.opacity='0';
+  setTimeout(()=>{welcome.style.display='none';document.querySelector('.hero').scrollIntoView({behavior:'smooth'});},660);
+});
+
+/* Floating petals and hearts */
+const petalCanvas=document.getElementById('petals'), pctx=petalCanvas.getContext('2d');
+let W=0,H=0,petals=[];
+function resize(){W=petalCanvas.width=innerWidth*devicePixelRatio;H=petalCanvas.height=innerHeight*devicePixelRatio;petalCanvas.style.width=innerWidth+'px';petalCanvas.style.height=innerHeight+'px';pctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+function makePetal(){return{x:Math.random()*innerWidth,y:Math.random()*innerHeight- innerHeight, s:5+Math.random()*9, speed:.5+Math.random()*1.1, drift:Math.random()*1.1-.55, rot:Math.random()*6.28, spin:(Math.random()-.5)*.025, heart:Math.random()>.65}}
+function initPetals(){petals=Array.from({length:innerWidth<600?22:38},makePetal)}
+function drawPetals(){pctx.clearRect(0,0,innerWidth,innerHeight);for(const p of petals){p.y+=p.speed;p.x+=p.drift+Math.sin(p.y/45)*.35;p.rot+=p.spin;if(p.y>innerHeight+20){p.y=-20;p.x=Math.random()*innerWidth}pctx.save();pctx.translate(p.x,p.y);pctx.rotate(p.rot);pctx.globalAlpha=.58;pctx.fillStyle=p.heart?'#e88aaa':'#f0a9c1';pctx.beginPath();if(p.heart){pctx.moveTo(0,p.s*.35);pctx.bezierCurveTo(-p.s*1.2,-p.s*.3,-p.s*.7,-p.s,p.x*0+p.s*.0,-p.s*.45);pctx.bezierCurveTo(p.s*.7,-p.s,p.s*1.2,-p.s*.3,0,p.s*.35)}else{pctx.ellipse(0,0,p.s*.55,p.s,0,0,Math.PI*2)}pctx.fill();pctx.restore()}requestAnimationFrame(drawPetals)}
+addEventListener('resize',()=>{resize();initPetals()});resize();initPetals();drawPetals();
+
+/* Birthday countdown: choose a date; if it has passed this year, count to next year. */
+const dateInput=document.getElementById('birthdayDate');
+const dateHint=document.getElementById('dateHint');
+let targetDate=null;
+dateInput.addEventListener('change',()=>{if(!dateInput.value)return;const [y,m,d]=dateInput.value.split('-').map(Number);targetDate={month:m-1,day:d};localStorage.setItem('shineBirthdayMonth',String(m-1));localStorage.setItem('shineBirthdayDay',String(d));updateCountdown()});
+const savedM=localStorage.getItem('shineBirthdayMonth'),savedD=localStorage.getItem('shineBirthdayDay');
+if(savedM!==null&&savedD!==null){targetDate={month:Number(savedM),day:Number(savedD)};const now=new Date();let y=now.getFullYear();let val=`${y}-${String(Number(savedM)+1).padStart(2,'0')}-${String(savedD).padStart(2,'0')}`;dateInput.value=val}
+function updateCountdown(){if(!targetDate){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='--');dateHint.textContent='Choose her birthday date';return}
+const now=new Date();let year=now.getFullYear();let target=new Date(year,targetDate.month,targetDate.day,0,0,0);if(target<=now)target=new Date(year+1,targetDate.month,targetDate.day,0,0,0);
+let diff=target-now;if(diff<1000){dateHint.textContent='Happy Birthday, Shine! 🎉'}else{dateHint.textContent='Counting down to Shine’s birthday';}
+const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('minutes').textContent=m;document.getElementById('seconds').textContent=s}
+updateCountdown();setInterval(updateCountdown,1000);
+
+/* Local photo preview. For the public page, upload the images along with the site or re-add them after opening. */
+document.getElementById('photoInput').addEventListener('change',e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/')).slice(0,9);const gallery=document.getElementById('gallery');gallery.innerHTML='';files.forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.alt='A birthday memory';img.src=URL.createObjectURL(file);box.appendChild(img);gallery.appendChild(box)});if(!files.length)gallery.innerHTML='<div class="photo"><span>🌷<br>My favorite picture of you</span></div>'});
+
+/* Hidden letter */
+document.getElementById('letterBtn').addEventListener('click',()=>{const letter=document.getElementById('letter'),btn=document.getElementById('letterBtn');const show=!letter.classList.contains('show');letter.classList.toggle('show',show);btn.textContent=show?'Close your letter':'Open your letter';btn.setAttribute('aria-expanded',String(show));if(show)letter.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* Original soft melody synthesized locally; starts only after user taps. */
+let audioCtx=null,master=null,playing=false,notesTimer=null,noteIndex=0;
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,493.88,440,392,349.23,329.63];
+function playNote(freq,when){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(.11,when+.08);gain.gain.exponentialRampToValueAtTime(.001,when+1.15);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+1.2)}
+function scheduleMelody(){if(!playing)return;const now=audioCtx.currentTime;for(let i=0;i<4;i++){const idx=(noteIndex+i)%melody.length;playNote(melody[idx],now+i*.48)}noteIndex=(noteIndex+4)%melody.length;notesTimer=setTimeout(scheduleMelody,1900)}
+async function toggleMusic(){const btn=document.getElementById('musicBtn'),status=document.getElementById('musicStatus');if(!playing){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=master||audioCtx.createGain();master.gain.value=.22;master.connect(audioCtx.destination);playing=true;scheduleMelody();btn.textContent='Ⅱ Pause music';status.textContent='Playing a gentle original melody';}else{playing=false;clearTimeout(notesTimer);if(master)master.gain.setTargetAtTime(0,audioCtx.currentTime,.08);setTimeout(()=>{if(!playing&&master)master.gain.setTargetAtTime(.22,audioCtx.currentTime,.1)},150);btn.textContent='▶ Play soft music';status.textContent='Music is paused';}}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+
+/* Fireworks celebration */
+const fw=document.getElementById('fireworks'),fctx=fw.getContext('2d');let sparks=[],fwOn=false,fwEnd=0;
+function fwResize(){fw.width=innerWidth*devicePixelRatio;fw.height=innerHeight*devicePixelRatio;fw.style.width=innerWidth+'px';fw.style.height=innerHeight+'px';fctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',fwResize);fwResize();
+function burst(x,y){const colors=['#f06b9b','#ffd166','#ffffff','#c88be8','#ff9eaf'];for(let i=0;i<65;i++){const a=Math.PI*2*i/65,sp=1.3+Math.random()*4;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*25,max:80,color:colors[Math.floor(Math.random()*colors.length)],r:1.5+Math.random()*2})}}
+function animateFW(){if(!fwOn)return;fctx.clearRect(0,0,innerWidth,innerHeight);if(Date.now()<fwEnd&&Math.random()<.055)burst(60+Math.random()*(innerWidth-120),70+Math.random()*(innerHeight*.48));sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.99;p.life--;fctx.globalAlpha=Math.max(0,p.life/p.max);fctx.fillStyle=p.color;fctx.beginPath();fctx.arc(p.x,p.y,p.r,0,Math.PI*2);fctx.fill()}fctx.globalAlpha=1;if(Date.now()>fwEnd&&sparks.length===0){fwOn=false;fw.style.display='none';return}requestAnimationFrame(animateFW)}
+function celebrate(){fw.style.display='block';fwOn=true;fwEnd=Date.now()+4200;burst(innerWidth*.5,innerHeight*.28);burst(innerWidth*.25,innerHeight*.42);burst(innerWidth*.75,innerHeight*.38);if(!playing){}animateFW()}
+document.getElementById('celebrateBtn').addEventListener('click',celebrate);
+</script>
+</body>
+</html>
